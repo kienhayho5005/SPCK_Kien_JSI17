@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lên kế hoạch - EVERYWHERE TRIP</title>
+
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+
+    <style>
+      body {
+        background-color: #f4f8fb;
+        font-family: Arial, sans-serif;
+        color: #263746;
+      }
+
+      /* NAVBAR */
+      .navbar {
+        background: white;
+        padding: 14px 0;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      }
+
+      .navbar-brand {
+        font-size: 23px;
+        font-weight: bold;
+        color: #168aad;
+        letter-spacing: 1px;
+      }
+
+      .navbar-brand:hover {
+        color: #168aad;
+      }
+
+      .nav-link {
+        font-weight: 600;
+        color: #455a64;
+        margin: 0 8px;
+      }
+
+      .nav-link:hover,
+      .nav-link.active {
+        color: #168aad;
+      }
+
+      /* SEARCH */
+      .search-area {
+        background: white;
+        padding: 15px 0;
+        border-bottom: 1px solid #e8eef2;
+      }
+
+      .search-area .form-control {
+        border-radius: 20px;
+        padding: 10px 18px;
+      }
+
+      .search-area .btn {
+        border-radius: 20px;
+        padding: 8px 22px;
+        background: #168aad;
+        color: white;
+      }
+
+      .search-area .btn:hover {
+        background: #126782;
+      }
+
+      /* MAIN */
+      .main-container {
+        max-width: 1000px;
+        margin: 45px auto;
+        padding: 0 15px;
+      }
+
+      .page-heading {
+        margin-bottom: 30px;
+      }
+
+      .title-line {
+        width: 65px;
+        height: 4px;
+        background: #168aad;
+        border-radius: 5px;
+        margin-bottom: 15px;
+      }
+
+      .page-title {
+        font-size: 29px;
+        font-weight: bold;
+        color: #263746;
+      }
+
+      .page-description {
+        color: #78909c;
+        margin-top: 8px;
+      }
+
+      /* FORM CARD */
+      .trip-form-card {
+        background: white;
+        border: none;
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+        margin-bottom: 45px;
+      }
+
+      .form-section-title {
+        font-size: 20px;
+        font-weight: bold;
+        color: #168aad;
+        margin-bottom: 25px;
+      }
+
+      .form-label {
+        font-weight: 600;
+        color: #455a64;
+        margin-bottom: 8px;
+      }
+
+      .form-control {
+        border: 1px solid #dce6eb;
+        border-radius: 9px;
+        padding: 11px 13px;
+      }
+
+      .form-control:focus {
+        border-color: #168aad;
+        box-shadow: 0 0 0 0.2rem rgba(22, 138, 173, 0.13);
+      }
+
+      textarea.form-control {
+        resize: vertical;
+        min-height: 150px;
+      }
+
+      .save-button {
+        background: #168aad;
+        border: none;
+        border-radius: 9px;
+        padding: 12px 25px;
+        font-weight: 600;
+        color: white;
+        transition: 0.2s;
+      }
+
+      .save-button:hover {
+        background: #126782;
+        color: white;
+      }
+
+      /* HISTORY */
+      .history-heading {
+        font-size: 25px;
+        font-weight: bold;
+        margin-bottom: 20px;
+      }
+
+      #tripList .card {
+        border: none;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+        transition: 0.2s;
+      }
+
+      #tripList .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 7px 18px rgba(0, 0, 0, 0.1);
+      }
+
+      #tripList .card-body {
+        padding: 20px;
+      }
+
+      #tripList .card-title {
+        color: #168aad;
+        font-weight: bold;
+      }
+
+      /* FOOTER */
+      footer {
+        background: #eaf3f7;
+        color: #607d8b;
+        text-align: center;
+        padding: 22px 10px;
+        margin-top: 60px;
+      }
+
+      /* MOBILE */
+      @media (max-width: 768px) {
+        .main-container {
+          margin-top: 30px;
+        }
+
+        .trip-form-card {
+          padding: 20px;
+        }
+
+        .page-title {
+          font-size: 24px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+      <div class="container">
+        <a class="navbar-brand" href="main.html">
+          <i class="fa-solid fa-plane-departure"></i>
+          EVERYWHERE TRIP
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#navbarMenu"
+          aria-controls="navbarMenu"
+          aria-label="Mở menu"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div
+          class="offcanvas offcanvas-end"
+          tabindex="-1"
+          id="navbarMenu"
+          aria-labelledby="navbarMenuLabel"
+        >
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="navbarMenuLabel">
+              EVERYWHERE TRIP
+            </h5>
+
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="offcanvas"
+              aria-label="Đóng"
+            ></button>
+          </div>
+
+          <div class="offcanvas-body">
+            <div class="navbar-nav ms-auto">
+              <a class="nav-link" href="main.html">TRANG CHỦ</a>
+              <a class="nav-link active" href="plan.html">LÊN KẾ HOẠCH</a>
+              <a class="nav-link" href="main.html#myTrips">CHUYẾN ĐI CỦA TÔI</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- SEARCH -->
+    <div class="search-area">
+      <div class="container">
+        <form class="d-flex" role="search" onsubmit="return false;">
+          <input
+            class="form-control me-2"
+            type="search"
+            placeholder="Tìm kiếm..."
+            aria-label="Tìm kiếm"
+          />
+
+          <button class="btn" type="submit">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            Tìm
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-container">
+      <!-- PAGE TITLE -->
+      <div class="page-heading">
+        <div class="title-line"></div>
+
+        <h1 class="page-title">
+          <i class="fa-solid fa-map-location-dot"></i>
+          LÊN KẾ HOẠCH CHUYẾN ĐI
+        </h1>
+
+        <p class="page-description">
+          Hãy tạo lịch trình và lưu lại những chuyến đi đáng nhớ của bạn.
+        </p>
+      </div>
+
+      <!-- CREATE TRIP FORM -->
+      <form id="tripForm" class="trip-form-card">
+        <h3 class="form-section-title">
+          <i class="fa-solid fa-pen-to-square"></i>
+          Thông tin chuyến đi
+        </h3>
+
+        <div class="mb-4">
+          <label for="tripName" class="form-label">
+            <i class="fa-solid fa-suitcase"></i>
+            Tên chuyến đi
+          </label>
+
+          <input
+            type="text"
+            id="tripName"
+            class="form-control"
+            placeholder="Ví dụ: Du lịch Đà Lạt"
+            required
+          />
+        </div>
+
+        <div class="mb-4">
+          <label for="destination" class="form-label">
+            <i class="fa-solid fa-location-dot"></i>
+            Địa điểm
+          </label>
+
+          <input
+            type="text"
+            id="destination"
+            class="form-control"
+            placeholder="Đà Lạt, Việt Nam"
+            required
+          />
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-4">
+            <label for="startDate" class="form-label">
+              <i class="fa-regular fa-calendar"></i>
+              Ngày bắt đầu
+            </label>
+
+            <input type="date" id="startDate" class="form-control" required />
+          </div>
+
+          <div class="col-md-6 mb-4">
+            <label for="endDate" class="form-label">
+              <i class="fa-regular fa-calendar-check"></i>
+              Ngày kết thúc
+            </label>
+
+            <input type="date" id="endDate" class="form-control" required />
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label for="schedule" class="form-label">
+            <i class="fa-solid fa-list-check"></i>
+            Lịch trình chi tiết
+          </label>
+
+          <textarea
+            id="schedule"
+            class="form-control"
+            rows="6"
+            placeholder="Ngày 1:
+08:00 - Khởi hành
+14:00 - Nhận phòng khách sạn
+
+Ngày 2:
+08:00 - Tham quan..."
+            required
+          ></textarea>
+        </div>
+
+        <div class="text-end">
+          <button type="submit" class="btn save-button">
+            <i class="fa-solid fa-floppy-disk"></i>
+            Lưu chuyến đi
+          </button>
+        </div>
+      </form>
+
+      <!-- TRIP HISTORY -->
+      <section id="tripHistory">
+        <div class="title-line"></div>
+
+        <h2 class="history-heading">
+          <i class="fa-solid fa-clock-rotate-left"></i>
+          LỊCH SỬ CHUYẾN ĐI
+        </h2>
+
+        <!-- GIỮ NGUYÊN ID ĐỂ plan.js HOẠT ĐỘNG -->
+        <div id="tripList">Đang tải lịch sử...</div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <p class="mb-1">
+        <strong>EVERYWHERE TRIP</strong>
+      </p>
+
+      <small> Lên kế hoạch cho chuyến đi của bạn, theo cách của bạn. </small>
+    </footer>
+
+    <!-- FIREBASE -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+    <script src="firebaseconfig.js"></script>
+    <script src="app.js"></script>
+    <script src="plan.js"></script>
+
+    <!-- BOOTSTRAP -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

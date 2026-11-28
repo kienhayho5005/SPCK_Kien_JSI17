@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EVERYWHERE TRIP REGISTER</title>
+  </head>
+  <link rel="stylesheet" href="style.css" />
+  <body>
+    <div class="container">
+      <h1>REGISTER</h1>
+      <input
+        type="usernameaccount"
+        id="name"
+        placeholder="please enter your account's name"
+      />
+      <input
+        type="useremail"
+        id="email"
+        placeholder="please enter your email"
+      />
+      <input
+        type="password"
+        id="password"
+        placeholder="please enter your password"
+      />
+      <hr />
+      <button id="signup">Register</button>
+      <button id="signingoogle">Sign in with google</button>
+      <p>Already have an account? ----- Sign in now!</p>
+      <button>
+        <a href="index.html">Sign in</a>
+      </button>
+      <div id="userinfo">
+        <h3>user infomation</h3>
+        <p>
+          email
+          <span id="userEmail"></span>
+        </p>
+
+        <p>
+          UID
+          <span id="userUID"></span>
+        </p>
+
+        <p>
+          provider
+          <span id="userProvider"></span>
+        </p>
+
+        <button id="logout">log out</button>
+      </div>
+    </div>
+    <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-auth-compat.js"></script>
+
+    <script src="firebaseconfig.js"></script>
+
+    <script src="app.js"></script>
+  </body>
+</html>

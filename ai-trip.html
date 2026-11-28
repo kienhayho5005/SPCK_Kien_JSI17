@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Du lịch | EVERYWHERE TRIP</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+
+    <style>
+      body {
+        background: #f4f9fc;
+      }
+
+      .ai-container {
+        max-width: 1000px;
+        margin: 40px auto;
+      }
+
+      .ai-header {
+        background: #168aad;
+        color: white;
+        padding: 30px;
+        border-radius: 15px;
+        margin-bottom: 25px;
+      }
+
+      .ai-panel {
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+        margin-bottom: 25px;
+      }
+
+      .chat-box {
+        height: 350px;
+        overflow-y: auto;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        padding: 15px;
+        margin-bottom: 15px;
+        background: #fafafa;
+      }
+
+      .message {
+        padding: 10px 14px;
+        border-radius: 12px;
+        margin-bottom: 10px;
+        max-width: 85%;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+
+      .user-message {
+        background: #d9f0fa;
+        margin-left: auto;
+      }
+
+      .ai-message {
+        background: #e9ecef;
+        margin-right: auto;
+      }
+
+      #tripPreview {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        background: #f8f9fa;
+        padding: 15px;
+        border-radius: 10px;
+        min-height: 100px;
+      }
+
+      .main-btn {
+        background: #168aad;
+        color: white;
+        border: none;
+      }
+
+      .main-btn:hover {
+        background: #126b86;
+        color: white;
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="main.html">EVERYWHERE TRIP</a>
+        <a href="main.html" class="btn btn-outline-primary">HOME</a>
+      </div>
+    </nav>
+
+    <div class="container ai-container">
+      <div class="ai-header">
+        <h2>AI TRỢ LÝ DU LỊCH</h2>
+        <p class="mb-0">
+          Trò chuyện, tìm ý tưởng và tạo lịch trình du lịch cùng AI.
+        </p>
+      </div>
+
+      <div class="ai-panel">
+        <h4 class="mb-3">Trò chuyện với AI</h4>
+
+        <div id="chatBox" class="chat-box">
+          <div class="message ai-message">
+            Xin chào! Bro muốn đi du lịch ở đâu? T có thể tư vấn cho bro.
+          </div>
+        </div>
+
+        <div class="input-group">
+          <input
+            type="text"
+            id="chatInput"
+            class="form-control"
+            placeholder="Nhập câu hỏi..."
+          />
+          <button id="sendBtn" class="btn main-btn">Gửi</button>
+        </div>
+      </div>
+
+      <div class="ai-panel">
+        <h4 class="mb-3">Tạo lịch trình bằng AI</h4>
+
+        <form id="createTripForm">
+          <div class="mb-3">
+            <label class="form-label">Điểm đến</label>
+            <input
+              type="text"
+              id="destination"
+              class="form-control"
+              placeholder="Ví dụ: Đà Lạt"
+              required
+            />
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Ngày bắt đầu</label>
+              <input type="date" id="startDate" class="form-control" />
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Ngày kết thúc</label>
+              <input type="date" id="endDate" class="form-control" />
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Ngân sách</label>
+            <input
+              type="text"
+              id="budget"
+              class="form-control"
+              placeholder="Ví dụ: 3 triệu đồng"
+            />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Sở thích</label>
+            <textarea
+              id="preferences"
+              class="form-control"
+              rows="3"
+              placeholder="Ví dụ: ăn uống, chụp ảnh, khám phá thiên nhiên..."
+            ></textarea>
+          </div>
+
+          <button type="submit" id="createBtn" class="btn main-btn w-100">
+            Tạo lịch trình
+          </button>
+        </form>
+      </div>
+
+      <div class="ai-panel">
+        <h4 class="mb-3">Lịch trình xem trước</h4>
+
+        <div id="tripPreview">Lịch trình AI sẽ xuất hiện ở đây.</div>
+
+        <button id="saveTripBtn" class="btn main-btn mt-3" disabled>
+          Lưu vào chuyến đi của tôi
+        </button>
+
+        <p id="statusMessage" class="mt-3 mb-0"></p>
+      </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-functions-compat.js"></script>
+
+    <script src="firebaseconfig.js"></script>
+    <script src="app.js"></script>
+    <script src="ai-trip.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

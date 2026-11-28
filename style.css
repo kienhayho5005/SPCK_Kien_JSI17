@@ -1,0 +1,46 @@
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-image: url("https://th.bing.com/th/id/R.2e53c8cca5b90163cec214c485c2f4b2?rik=h0C9G13TEgdiRQ&riu=http%3a%2f%2fthuthuatphanmem.vn%2fuploads%2f2018%2f09%2f11%2fhinh-anh-dep-25_044129307.jpg&ehk=iNNTfNPkbDc%2bNc1UgF31eJWSqBvhOle5S3BOyeiFM2I%3d&risl=&pid=ImgRaw&r=0");
+}
+
+h1 {
+  font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande";
+  font-size: xxx-medium;
+  font-weight: 100;
+  color: rgb(240, 252, 255, 0.731);
+  text-align: center;
+  border: 2px black;
+}
+
+.container {
+  width: 400px;
+  margin: 50px auto;
+  background: rgb(86, 162, 169);
+  padding: 30px;
+  border-radius: 15px;
+  border: 2px black solid;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  box-sizing: border-box;
+  background-color: rgba(240, 252, 255, 0.731);
+}
+button {
+  padding: 10px 15px;
+  margin: 5px;
+  cursor: pointer;
+  background: rgba(152, 242, 242, 0.427);
+  border: 2px black double;
+}
+#userinfo {
+  margin-top: 20px;
+  display: none;
+  padding: 15px;
+  background: rgba(173, 160, 135, 0.941);
+}
+a {
+  color: black;
+}

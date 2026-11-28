@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EVERYWHERE TRIP</title>
+
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+
+    <style>
+      body {
+        background-color: #f4f8fb;
+        font-family: Arial, sans-serif;
+        color: #263746;
+      }
+
+      /* NAVBAR */
+      .navbar {
+        background: white;
+        padding: 14px 0;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      }
+
+      .navbar-brand {
+        font-size: 23px;
+        font-weight: bold;
+        color: #168aad;
+        letter-spacing: 1px;
+      }
+
+      .navbar-brand:hover {
+        color: #168aad;
+      }
+
+      .nav-link {
+        font-weight: 600;
+        color: #455a64;
+        margin: 0 8px;
+      }
+
+      .nav-link:hover,
+      .nav-link.active {
+        color: #168aad;
+      }
+
+      /* SEARCH */
+      .search-area {
+        background: white;
+        padding: 15px 0;
+        border-bottom: 1px solid #e8eef2;
+      }
+
+      .search-area .form-control {
+        border-radius: 20px;
+        padding: 10px 18px;
+      }
+
+      .search-area .btn {
+        border-radius: 20px;
+        padding: 8px 22px;
+        background: #168aad;
+        color: white;
+      }
+
+      .search-area .btn:hover {
+        background: #126782;
+      }
+
+      /* CAROUSEL */
+      .carousel-container {
+        max-width: 1200px;
+        margin: 30px auto;
+        padding: 0 15px;
+      }
+
+      .carousel {
+        border-radius: 18px;
+        overflow: hidden;
+      }
+
+      .carousel-item img {
+        width: 100%;
+        height: 390px;
+        object-fit: cover;
+        display: block;
+      }
+
+      /* TRIP SECTION */
+      .trip-section {
+        max-width: 1200px;
+        margin: 50px auto;
+        padding: 0 15px;
+      }
+
+      .section-title {
+        font-size: 27px;
+        font-weight: bold;
+        color: #263746;
+        margin-bottom: 8px;
+      }
+
+      .section-description {
+        color: #78909c;
+        margin-bottom: 25px;
+      }
+
+      .title-line {
+        width: 65px;
+        height: 4px;
+        background: #168aad;
+        border-radius: 5px;
+        margin-bottom: 15px;
+      }
+
+      /* TRIP CARDS */
+      #tripList .card {
+        border: none;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+        transition: 0.2s;
+        height: 100%;
+      }
+
+      #tripList .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 7px 18px rgba(0, 0, 0, 0.1);
+      }
+
+      #tripList .card-body {
+        padding: 20px;
+      }
+
+      #tripList .card-title {
+        font-weight: bold;
+        color: #168aad;
+      }
+
+      /* FOOTER */
+      footer {
+        background: #eaf3f7;
+        color: #607d8b;
+        text-align: center;
+        padding: 22px 10px;
+        margin-top: 60px;
+      }
+
+      /* MOBILE */
+      @media (max-width: 768px) {
+        .carousel-item img {
+          height: 230px;
+        }
+
+        .section-title {
+          font-size: 22px;
+        }
+
+        .carousel-container {
+          margin-top: 20px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+      <div class="container">
+        <a class="navbar-brand" href="main.html">
+          <i class="fa-solid fa-plane-departure"></i>
+          EVERYWHERE TRIP
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#navbarMenu"
+          aria-controls="navbarMenu"
+          aria-label="Mở menu"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <a href="ai-trip.html" class="btn btn-primary">
+          <i class="fas fa-robot"></i> AI DU LỊCH
+        </a>
+        <div
+          class="offcanvas offcanvas-end"
+          tabindex="-1"
+          id="navbarMenu"
+          aria-labelledby="navbarMenuLabel"
+        >
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="navbarMenuLabel">
+              EVERYWHERE TRIP
+            </h5>
+
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="offcanvas"
+              aria-label="Đóng"
+            ></button>
+          </div>
+
+          <div class="offcanvas-body">
+            <div class="navbar-nav ms-auto">
+              <a class="nav-link active" href="main.html">TRANG CHỦ</a>
+              <a class="nav-link" href="plan.html">LÊN KẾ HOẠCH</a>
+              <a class="nav-link" href="#myTrips">CHUYẾN ĐI CỦA TÔI</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- SEARCH -->
+    <div class="search-area">
+      <div class="container">
+        <form class="d-flex" role="search" onsubmit="return false;">
+          <input
+            class="form-control me-2"
+            type="search"
+            placeholder="Tìm kiếm..."
+            aria-label="Tìm kiếm"
+          />
+
+          <button class="btn" type="submit">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            Tìm
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- CAROUSEL -->
+    <div class="carousel-container">
+      <div
+        id="carouselExampleInterval"
+        class="carousel slide"
+        data-bs-ride="carousel"
+      >
+        <div class="carousel-inner">
+          <div class="carousel-item active" data-bs-interval="5000">
+            <img
+              src="https://img4.thuthuatphanmem.vn/uploads/2019/12/16/hinh-nen-4k-thien-nhien-dep_024352261.jpg"
+              alt="Phong cảnh thiên nhiên"
+            />
+          </div>
+
+          <div class="carousel-item" data-bs-interval="5000">
+            <img
+              src="https://i.pinimg.com/originals/b2/30/1b/b2301b0805d98058357a78e39c12d0b8.jpg"
+              alt="Phong cảnh du lịch"
+            />
+          </div>
+
+          <div class="carousel-item" data-bs-interval="5000">
+            <img
+              src="https://www.bing.com/th/id/OIP.1xhr96PvIyJBpBI6_yumAgHaEK?w=193&h=135&c=8&rs=1&qlt=90&o=6&dpr=1.7&pid=ImgAns&rm=2"
+              alt="Địa điểm du lịch"
+            />
+          </div>
+        </div>
+
+        <div class="carousel-indicators">
+          <button
+            type="button"
+            data-bs-target="#carouselExampleInterval"
+            data-bs-slide-to="0"
+            class="active"
+            aria-current="true"
+            aria-label="Ảnh 1"
+          ></button>
+
+          <button
+            type="button"
+            data-bs-target="#carouselExampleInterval"
+            data-bs-slide-to="1"
+            aria-label="Ảnh 2"
+          ></button>
+
+          <button
+            type="button"
+            data-bs-target="#carouselExampleInterval"
+            data-bs-slide-to="2"
+            aria-label="Ảnh 3"
+          ></button>
+        </div>
+
+        <button
+          class="carousel-control-prev"
+          type="button"
+          data-bs-target="#carouselExampleInterval"
+          data-bs-slide="prev"
+          aria-label="Ảnh trước"
+        >
+          <span class="carousel-control-prev-icon"></span>
+        </button>
+
+        <button
+          class="carousel-control-next"
+          type="button"
+          data-bs-target="#carouselExampleInterval"
+          data-bs-slide="next"
+          aria-label="Ảnh tiếp theo"
+        >
+          <span class="carousel-control-next-icon"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- MY TRIPS -->
+    <section class="trip-section" id="myTrips">
+      <div class="title-line"></div>
+
+      <h2 class="section-title">
+        <i class="fa-solid fa-suitcase-rolling"></i>
+        NHỮNG CHUYẾN ĐI CỦA TÔI
+      </h2>
+
+      <p class="section-description">
+        Xem lại và quản lý những chuyến đi mà bạn đã lên kế hoạch.
+      </p>
+
+      <!-- GIỮ NGUYÊN ID ĐỂ main.js HOẠT ĐỘNG -->
+      <div id="tripList" class="row g-4"></div>
+
+      <div class="text-center mt-4">
+        <a href="plan.html" class="btn btn-primary">
+          <i class="fa-solid fa-plus"></i>
+          Tạo chuyến đi mới
+        </a>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <p class="mb-1">
+        <strong>EVERYWHERE TRIP</strong>
+      </p>
+      <small>Lên kế hoạch cho chuyến đi của bạn, theo cách của bạn.</small>
+    </footer>
+
+    <!-- FIREBASE -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+    <!-- FIREBASE CONFIG -->
+    <script src="firebaseconfig.js"></script>
+    <script src="app.js"></script>
+    <script src="main.js"></script>
+
+    <!-- BOOTSTRAP -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
